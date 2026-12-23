@@ -5,110 +5,120 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="description" content="North Star Bakery: handmade breads, pastries, and cakes baked fresh every morning in the neighborhood.">
   <title>Contact | North Star Bakery</title>
+  <!-- CSS Imports -->
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:wght@600;700&family=Nunito:ital,wght@0,400;0,700;1,400&display=swap">
+  <link rel="stylesheet" href="css/styles.css">
 </head>
+
 <body>
   <a href="#main">Skip to main content</a>
 
   <header>
-    <a href="index.html"><img src="images/bakery-logo.png" alt="North Star Bakery home"></a>
+    <a href="index.html"><img src="images/bakery-logo_c.png" alt="North Star Bakery home"></a>
     <p>Handmade bread, baked for the neighborhood.</p>
     <nav>
       <ul>
         <li><a href="index.html">Home</a></li>
         <li><a href="products.html">Our Products</a></li>
         <li><a href="about.html">About the Bakery</a></li>
-        <li><a href="contact.html" aria-current="page">Contact and Pre-Orders</a></li>
+        <li><a href="contact.html" class="active" aria-current="page">Contact and Pre-Orders</a></li>
       </ul>
     </nav>
   </header>
 
   <main id="main">
+
     <h1>Contact Us and Pre-Order</h1>
     <p>Send a pre-order or question below. We reply within one business day and confirm every order by email. Payment is taken at pickup.</p>
 
-    <section>
-      <h2>Pre-Order and Inquiry Form</h2>
-      <!-- Putting # as the action is a temporary method -->
-      <form action="#" method="post">
+    <div class="row">
+      <section>
+        <h2>Pre-Order and Inquiry Form</h2>
+        <!-- Putting # as the action is a temporary method -->
+        <form action="#" method="post">
 
-        <fieldset>
-          <legend>Your Contact Information</legend>
-          <p>
-            <label for="name">Full name</label>
-            <input type="text" id="name" name="name" autocomplete="name" required>
-          </p>
-          <p>
-            <label for="email">Email address</label>
-            <input type="email" id="email" name="email" autocomplete="email" required>
-          </p>
-          <p>
-            <label for="phone">Phone number (optional)</label>
-            <input type="tel" id="phone" name="phone" autocomplete="tel"
-                  pattern="[0-9]{3}-[0-9]{3}-[0-9]{4}" aria-describedby="phone-hint">
-            <small id="phone-hint">Format: 555-555-0142</small>
-          </p>
-        </fieldset>
+          <fieldset>
+            <legend>Your Contact Information</legend>
+            <p>
+              <label for="name">Full name</label>
+              <input type="text" id="name" name="name" class="field" autocomplete="name" required>
+            </p>
+            <p>
+              <label for="email">Email address</label>
+              <input type="email" id="email" name="email" class="field" autocomplete="email" required>
+            </p>
+            <p>
+              <label for="phone">Phone number (optional)</label>
+              <input type="tel" id="phone" name="phone" class="field" autocomplete="tel"
+                    pattern="[0-9]{3}-[0-9]{3}-[0-9]{4}" aria-describedby="phone-hint">
+              <small id="phone-hint">Format: 555-555-0142</small>
+            </p>
+          </fieldset>
 
-        <fieldset>
-          <legend>What can we help with?</legend>
-          <p>
-            <input type="radio" id="type-preorder" name="request_type" value="preorder" required>
-            <label for="type-preorder">Pre-order for pickup</label>
-          </p>
-          <p>
-            <input type="radio" id="type-event" name="request_type" value="event">
-            <label for="type-event">Event or custom cake order</label>
-          </p>
-          <p>
-            <input type="radio" id="type-question" name="request_type" value="question">
-            <label for="type-question">General question</label>
-          </p>
-        </fieldset>
+          <fieldset>
+            <legend>What can we help with?</legend>
+            <p>
+              <input type="radio" id="type-preorder" name="request_type" class="radio-label" value="preorder" required>
+              <label for="type-preorder">Pre-order for pickup</label>
+            </p>
+            <p>
+              <input type="radio" id="type-event" name="request_type" class="radio-label" value="event">
+              <label for="type-event">Event or custom cake order</label>
+            </p>
+            <p>
+              <input type="radio" id="type-question" name="request_type" class="radio-label" value="question">
+              <label for="type-question">General question</label>
+            </p>
+          </fieldset>
 
-        <fieldset>
-          <legend>Order Details</legend>
-          <p>
-            <label for="pickup-date">Pickup date (pre-orders need 48 hours notice)</label>
-            <input type="date" id="pickup-date" name="pickup_date" min="2027-01-01">
-          </p>
-          <p>
-            <label for="item-details">Items and quantities, or your question</label><br>
-            <textarea id="item-details" name="item_details" rows="5" cols="40" minlength="10" required></textarea>
-          </p>
-          <p>
-            <label for="allergy-notes">Allergy or dietary notes (optional)</label><br>
-            <textarea id="allergy-notes" name="allergy_notes" rows="3" cols="40" aria-describedby="allergy-hint"></textarea>
-            <br><small id="allergy-hint">Our kitchen handles wheat, dairy, eggs, tree nuts, and sesame.</small>
-          </p>
-        </fieldset>
+          <fieldset>
+            <legend>Order Details</legend>
+            <p>
+              <label for="pickup-date">Pickup date (pre-orders need 48 hours notice)</label>
+              <input type="date" id="pickup-date" name="pickup_date" min="2027-01-01">
+            </p>
+            <p>
+              <label for="item-details">Items and quantities, or your question</label>
+              <textarea id="item-details" name="item_details" class="field" rows="5" cols="40" minlength="10" required></textarea>
+            </p>
+            <p>
+              <label for="allergy-notes">Allergy or dietary notes (optional)</label>
+              <textarea id="allergy-notes" name="allergy_notes" class="field"  rows="3" cols="40" aria-describedby="allergy-hint"></textarea>
+              <small id="allergy-hint">Our kitchen handles wheat, dairy, eggs, tree nuts, and sesame.</small>
+            </p>
+          </fieldset>
 
-        <p><button type="submit">Send My Request</button></p>
-      </form>
-    </section>
+          <p><button type="submit">Send My Request</button></p>
+        </form>
+      </section>
 
-    <section>
-      <h2>Visit the Bakery</h2>
-      <address>
-        214 Maple Avenue, across from Linden Park<br>
-        <a href="tel:+15555550142">(555) 555-0142</a>
-      </address>
-      <p>Street parking on Maple Avenue and a bike rack out front.</p>
-    </section>
+      <div>
+        <section>
+          <h2>Visit the Bakery</h2>
+          <address>
+            214 Maple Avenue, across from Linden Park<br>
+            <a href="tel:+15555550142">(555) 555-0142</a>
+          </address>
+          <p>Street parking on Maple Avenue and a bike rack out front.</p>
+        </section>
 
-    <section>
-      <h2>Hours of Operation</h2>
-      <table>
-        <caption>Weekly store hours</caption>
-        <thead>
-          <tr><th scope="col">Day</th><th scope="col">Hours</th></tr>
-        </thead>
-        <tbody>
-          <tr><th scope="row">Monday</th><td>Closed</td></tr>
-          <tr><th scope="row">Tuesday to Saturday</th><td>6:30 a.m. to 3:00 p.m.</td></tr>
-          <tr><th scope="row">Sunday</th><td>7:00 a.m. to 1:00 p.m.</td></tr>
-        </tbody>
-      </table>
-    </section>
+        <section>
+          <h2>Hours of Operation</h2>
+          <table>
+            <caption>Weekly store hours</caption>
+            <thead>
+              <tr><th scope="col">Day</th><th scope="col">Hours</th></tr>
+            </thead>
+            <tbody>
+              <tr><th scope="row">Monday</th><td>Closed</td></tr>
+              <tr><th scope="row">Tuesday to Saturday</th><td>6:30 a.m. to 3:00 p.m.</td></tr>
+              <tr><th scope="row">Sunday</th><td>7:00 a.m. to 1:00 p.m.</td></tr>
+            </tbody>
+          </table>
+        </section>
+      </div>
+    </div>
+
   </main>
 
   <footer>
@@ -119,5 +129,6 @@
     </address>
     <p><small>&copy; 2026 North Star Bakery. Pre-orders by request, payment at pickup.</small></p>
   </footer>
+
 </body>
 </html>

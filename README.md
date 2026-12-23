@@ -20,6 +20,7 @@
 
 ## Bakery App
 
+(./bakery_app)
 Simulating real client work for me and my business, as one of my clients is a
 bakery, and I was required to change their existing site, and add doordash to
 the application without any redirection, they wanted users to be able to place

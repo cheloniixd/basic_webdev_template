@@ -1,12 +1,373 @@
+/* North Star Bakery: shared stylesheet for all four pages
+   Colors: cream, espresso, crust, wheat gold
+   Fonts: Fraunces (headings), Nunito (body) */
+
+:root {
+  /* colors */
+  --cream: #FBF6EE;
+  --espresso: #3B2A20;
+  --crust: #A0522D;
+  --gold: #E8B04B;
+
+  /* font stacks */
+  --font-heading: "Fraunces", Georgia, serif;
+  --font-body: "Nunito", Arial, sans-serif;
+
+  /* spacing, borders, corners */
+  --space-sm: 0.5rem;
+  --space-md: 1rem;
+  --space-lg: 2rem;
+  --border: 2px solid var(--gold);
+  --radius: 8px;
+}
+
+/* Base styles (mobile first) */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
 body {
-  font-family: Arial, sans-serif;
-  color: #333;
+  margin: 0;
+  background-color: var(--cream);
+  color: var(--espresso);
+  font-family: var(--font-body);
+  line-height: 1.6;
+}
+
+img,
+video {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  border-radius: var(--radius);
+}
+
+video {
+  width: 100%;
+  max-width: 640px;
+}
+
+audio {
+  width: 100%;
+  max-width: 28rem;
+}
+
+h1,
+h2,
+h3,
+legend {
+  font-family: var(--font-heading);
+  line-height: 1.2;
 }
 
 h1 {
-  font-size: 36px;
+  margin: 0 0 var(--space-md);
+  font-size: 2rem;
 }
 
-p {
-  margin-bottom: 16px;
+h2 {
+  margin: 0 0 var(--space-sm);
+  font-size: 1.5rem;
+  color: var(--crust);
+}
+
+h3 {
+  margin: var(--space-md) 0 var(--space-sm);
+  font-size: 1.2rem;
+}
+
+p,
+li {
+  max-width: 65ch;
+}
+
+a {
+  color: var(--crust);
+  font-weight: 700;
+}
+
+a:hover {
+  color: var(--espresso);
+}
+
+:focus-visible {
+  outline: 3px solid var(--espresso);
+  outline-offset: 2px;
+}
+
+address {
+  font-style: normal;
+}
+
+small {
+  display: block;
+  font-size: 0.9rem;
+}
+
+/* Skip link: off screen until a keyboard user tabs to it */
+
+.skip-link {
+  position: absolute;
+  left: -9999px;
+}
+
+.skip-link:focus {
+  left: var(--space-md);
+  top: var(--space-md);
+  z-index: 10;
+  padding: var(--space-sm) var(--space-md);
+  background-color: var(--gold);
+  color: var(--espresso);
+}
+
+/* Header and navigation */
+
+header {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-sm);
+  padding: var(--space-md);
+  text-align: center;
+  border-bottom: 4px solid var(--gold);
+}
+
+header img {
+  width: 110px;
+  border-radius: 0;
+}
+
+header p {
+  margin: 0;
+  font-family: var(--font-heading);
+}
+
+nav ul {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--space-sm);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+nav a {
+  display: block;
+  padding: var(--space-sm) var(--space-md);
+  border-radius: 999px;
+  color: var(--espresso);
+  text-decoration: none;
+}
+
+nav a:hover {
+  background-color: var(--gold);
+  color: var(--espresso);
+}
+
+.active {
+  background-color: var(--espresso);
+  color: var(--cream);
+}
+
+/* Main content */
+
+main {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: var(--space-md);
+}
+
+section {
+  margin-bottom: var(--space-lg);
+}
+
+/* Reusable layout: stacks on phones, side by side on wider screens */
+
+.row {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-lg);
+  margin-bottom: var(--space-lg);
+}
+
+/* > means direct children only, so sections nested deeper keep their margin */
+.row > section {
+  margin-bottom: 0;
+}
+
+/* stops Flexbox from stretching a photo to match its neighbor's height */
+.row img {
+  align-self: flex-start;
+}
+
+/* This had to be done for 3 reasons... The issue was the image showing up smaller and forced into the top right of the container with the caption.
+1. Flex items won't shrink below their minimum content width. For a plain <img>, that minimum is the photo's natural pixel width, capped at the row's full width. A large bread photo therefore insists on taking almost the entire row.
+2. The figure doesn't have that problem. The signature loaf image is inside a <figure>, so the figure is the flex item, and a figure can shrink. It gets whatever space the bread photo leaves, which is why it's tiny.
+3. On mobile, nothing competes for width. The row stacks into a column there, so both images get the full width and look fine. */
+.row > * {
+  flex: 1;
+  min-width: 0;
+}
+
+.card {
+  padding: var(--space-md);
+  border: var(--border);
+  border-radius: var(--radius);
+}
+
+figure {
+  margin: 0;
+}
+
+figcaption {
+  margin-top: var(--space-sm);
+  font-style: italic;
+}
+
+/* Form */
+
+fieldset {
+  margin: 0 0 var(--space-lg);
+  padding: var(--space-md);
+  border: var(--border);
+  border-radius: var(--radius);
+}
+
+legend {
+  padding: 0 var(--space-sm);
+  font-size: 1.15rem;
+  font-weight: 700;
+}
+
+label {
+  display: block;
+  margin-bottom: 0.25rem;
+  font-weight: 700;
+}
+
+.radio-label {
+  display: inline;
+  font-weight: 400;
+}
+
+.field {
+  width: 100%;
+  max-width: 32rem;
+  padding: var(--space-sm);
+  border: 2px solid var(--espresso);
+  border-radius: var(--radius);
+  color: var(--espresso);
+  font: inherit;
+}
+
+button {
+  padding: 0.75rem var(--space-lg);
+  border: none;
+  border-radius: 999px;
+  background-color: var(--crust);
+  color: var(--cream);
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+button:hover {
+  background-color: var(--espresso);
+}
+
+/* Hours table */
+
+table {
+  width: 100%;
+  max-width: 28rem;
+  border-collapse: collapse;
+}
+
+caption {
+  margin-bottom: var(--space-sm);
+  font-weight: 700;
+  text-align: left;
+}
+
+th,
+td {
+  padding: var(--space-sm);
+  border-bottom: var(--border);
+  text-align: left;
+}
+
+/* Footer */
+
+footer {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-sm);
+  padding: var(--space-lg) var(--space-md);
+  background-color: var(--espresso);
+  color: var(--cream);
+  text-align: center;
+}
+
+footer p {
+  margin: 0;
+}
+
+footer a {
+  color: var(--gold);
+}
+
+/* without this, links turn espresso on hover and vanish into the background */
+footer a:hover {
+  color: var(--cream);
+}
+
+footer :focus-visible {
+  outline-color: var(--gold);
+}
+
+/* Tablet and up: rows go side by side, type scales up */
+
+@media (min-width: 768px) {
+  h1 {
+    font-size: 2.5rem;
+  }
+
+  h2 {
+    font-size: 1.75rem;
+  }
+
+  main {
+    padding: var(--space-lg);
+  }
+
+  .row {
+    flex-direction: row;
+  }
+
+  .row > * {
+    flex: 1;
+  }
+
+  footer {
+    flex-direction: row;
+    justify-content: space-between;
+    padding: var(--space-md) var(--space-lg);
+    text-align: left;
+  }
+}
+
+/* Desktop: logo, tagline, and nav on one line */
+
+@media (min-width: 1024px) {
+  header {
+    flex-direction: row;
+    justify-content: space-between;
+    padding: var(--space-md) var(--space-lg);
+    text-align: left;
+  }
 }

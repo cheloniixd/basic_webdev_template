@@ -5,16 +5,20 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="description" content="North Star Bakery: handmade breads, pastries, and cakes baked fresh every morning in the neighborhood.">
   <title>Home | North Star Bakery</title>
+  <!-- CSS Imports -->
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:wght@600;700&family=Nunito:ital,wght@0,400;0,700;1,400&display=swap">
+  <link rel="stylesheet" href="css/styles.css">
 </head>
+
 <body>
   <a href="#main">Skip to main content</a>
 
   <header>
-    <a href="index.html"><img src="images/bakery-logo.png" alt="North Star Bakery home"></a>
+    <a href="index.html"><img src="images/bakery-logo_c.png" alt="North Star Bakery home"></a>
     <p>Handmade bread, baked for the neighborhood.</p>
     <nav>
       <ul>
-        <li><a href="index.html" aria-current="page">Home</a></li>
+        <li><a href="index.html" class="active" aria-current="page">Home</a></li>
         <li><a href="products.html">Our Products</a></li>
         <li><a href="about.html">About the Bakery</a></li>
         <li><a href="contact.html">Contact and Pre-Orders</a></li>
@@ -26,13 +30,13 @@
     <h1>Welcome to North Star Bakery</h1>
     <p>Fresh bread, flaky pastries, and celebration cakes, baked by hand every morning on Maple Avenue. Grab a croissant on your commute, bring the kids for a Saturday treat, or let us bake for your next event.</p>
 
-    <img src="images/bakery-storefront.jpg" alt="North Star Bakery storefront with a hand-painted sign and fresh loaves in the front window">
+    <img src="images/bakery-storefront_c.png" alt="North Star Bakery storefront with a hand-painted sign and fresh loaves in the front window">
 
     <section>
       <h2>A Welcome from Our Bakers</h2>
       <audio controls>
-        <source src="media/bakery-welcome.mp3" type="audio/mpeg">
-        <p>Your browser does not support audio playback. <a href="media/bakery-welcome.mp3">Download our welcome message (MP3)</a>.</p>
+        <source src="media/bakery-welcome_c.mp3" type="audio/mpeg">
+        <p>Your browser does not support audio playback. <a href="media/bakery-welcome_c.mp3">Download our welcome message (MP3)</a>.</p>
       </audio>
     </section>
 
@@ -46,23 +50,25 @@
       <p><a href="products.html">Browse our breads, pastries, and cakes</a></p>
     </section>
 
-    <section>
-      <h2>Featured Item of the Week</h2>
-      <picture>
-        <source media="(min-width: 768px)" srcset="images/bakery-feature-large.jpg">
-        <img src="images/bakery-feature-small.jpg" alt="Cardamom morning buns glazed with sugar, cooling on a wire rack">
-      </picture>
-      <p><strong>Cardamom Morning Buns, $4.50.</strong> Swirled with brown butter and cardamom sugar. Available through Sunday while they last.</p>
-    </section>
+    <div class="row">
+      <section>
+        <h2>Featured Item of the Week</h2>
+        <picture>
+          <source media="(min-width: 768px)" srcset="images/bakery-feature-small_c.png">
+          <img src="images/bakery-feature-small_c.png" alt="Cardamom morning buns glazed with sugar, cooling on a wire rack">
+        </picture>
+        <p><strong>Cardamom Morning Buns, $4.50.</strong> Swirled with brown butter and cardamom sugar. Available through Sunday while they last.</p>
+      </section>
 
-    <section>
-      <h2>Hours and Location</h2>
-      <p>Tuesday to Saturday: 6:30 a.m. to 3:00 p.m.<br>
-        Sunday: 7:00 a.m. to 1:00 p.m.<br>
-        Closed Mondays</p>
-      <p>214 Maple Avenue, across from Linden Park.</p>
-      <p><a href="contact.html">See full hours, directions, and pre-order details</a></p>
-    </section>
+      <section>
+        <h2>Hours and Location</h2>
+        <p>Tuesday to Saturday: 6:30 a.m. to 3:00 p.m.<br>
+          Sunday: 7:00 a.m. to 1:00 p.m.<br>
+          Closed Mondays</p>
+        <p>214 Maple Avenue, across from Linden Park.</p>
+        <p><a href="contact.html">See full hours, directions, and pre-order details</a></p>
+      </section>
+    </div>
   </main>
 
   <footer>
@@ -73,5 +79,6 @@
     </address>
     <p><small>&copy; 2026 North Star Bakery. Pre-orders by request, payment at pickup.</small></p>
   </footer>
+
 </body>
 </html>
