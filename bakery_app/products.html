@@ -8,6 +8,7 @@
   <!-- CSS Styles import -->
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:wght@600;700&family=Nunito:ital,wght@0,400;0,700;1,400&display=swap">
   <link rel="stylesheet" href="css/styles.css">
+  <script src="js/script.js" defer></script>
 </head>
 
 <body>
@@ -30,12 +31,28 @@
     <h1>Our Breads, Pastries, and Cakes</h1>
     <p>Everything is baked in small batches each morning. Prices are ranges because sizes and flavors change with the season. There is no online checkout: buy in the shop or <a href="contact.html">send us a pre-order request</a>.</p>
 
+    <section id="preorder-panel" class="card">
+      <h2>Your Pre-Order List</h2>
+      <ul id="preorder-list"></ul>
+      <p id="preorder-total" aria-live="polite">Your list is empty. Add items from the menu below.</p>
+      <p>
+        <a href="contact.html" id="send-preorder">Send this pre-order request</a>
+        <button type="button" id="clear-preorder" class="btn-small">Clear list</button>
+      </p>
+    </section>
+
     <section>
       <h2>Breads</h2>
       <ul>
-        <li><strong>Country Sourdough:</strong> crackly crust, tangy open crumb. $7 to $9</li>
-        <li><strong>Seeded Rye:</strong> dense and hearty with sunflower and caraway. $8 to $10</li>
-        <li><strong>Brioche Loaf:</strong> rich and buttery, made for French toast. $8 to $11</li>
+        <li><strong>Country Sourdough:</strong> crackly crust, tangy open crumb. $7 to $9
+          <button type="button" class="add-btn btn-small" data-id="sourdough">Add to pre-order</button>
+        </li>
+        <li><strong>Seeded Rye:</strong> dense and hearty with sunflower and caraway. $8 to $10
+          <button type="button" class="add-btn btn-small" data-id="rye">Add to pre-order</button>
+        </li>
+        <li><strong>Brioche Loaf:</strong> rich and buttery, made for French toast. $8 to $11
+          <button type="button" class="add-btn btn-small" data-id="brioche">Add to pre-order</button>
+        </li>
       </ul>
 
       <div class="row">
@@ -51,9 +68,15 @@
     <section>
       <h2>Pastries</h2>
       <ul>
-        <li><strong>Butter Croissant:</strong> hand-laminated and flaky. $3.50 to $4.50</li>
-        <li><strong>Seasonal Fruit Danish:</strong> filled with whatever's fresh at the market. $4 to $5</li>
-        <li><strong>Cardamom Morning Bun:</strong> brown butter and spiced sugar. $4 to $5</li>
+        <li><strong>Butter Croissant:</strong> hand-laminated and flaky. $3.50 to $4.50
+          <button type="button" class="add-btn btn-small" data-id="croissant">Add to pre-order</button>
+        </li>
+        <li><strong>Seasonal Fruit Danish:</strong> filled with whatever's fresh at the market. $4 to $5
+          <button type="button" class="add-btn btn-small" data-id="danish">Add to pre-order</button>
+        </li>
+        <li><strong>Cardamom Morning Bun:</strong> brown butter and spiced sugar. $4 to $5
+          <button type="button" class="add-btn btn-small" data-id="morning-bun">Add to pre-order</button>
+        </li>
       </ul>
     </section>
 
@@ -61,8 +84,12 @@
       <h2>Cakes</h2>
       <ul>
         <li><strong>Celebration Layer Cakes:</strong> 6 to 10 inch, custom flavors and lettering. $35 to $75</li>
-        <li><strong>Cupcakes by the Dozen:</strong> vanilla, chocolate, or seasonal. $30 to $40</li>
-        <li><strong>Loaf Cakes:</strong> lemon poppy seed or banana walnut. $12 to $16</li>
+        <li><strong>Cupcakes by the Dozen:</strong> vanilla, chocolate, or seasonal. $30 to $40
+          <button type="button" class="add-btn btn-small" data-id="cupcakes">Add to pre-order</button>
+        </li>
+        <li><strong>Loaf Cakes:</strong> lemon poppy seed or banana walnut. $12 to $16
+          <button type="button" class="add-btn btn-small" data-id="loaf-cake">Add to pre-order</button>
+        </li>
       </ul>
       <p>Custom cakes need 5 days notice. <a href="contact.html">Request a custom cake or event order</a>.</p>
     </section>

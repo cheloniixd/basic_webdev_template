@@ -279,6 +279,13 @@ button:hover {
   background-color: var(--espresso);
 }
 
+/* For the products order form */
+.btn-small {
+  margin-left: var(--space-sm);
+  padding: 0.25rem 0.75rem;
+  font-size: 0.9rem;
+}
+
 /* Hours table */
 
 table {
