@@ -8,6 +8,7 @@
   <!-- CSS Imports -->
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:wght@600;700&family=Nunito:ital,wght@0,400;0,700;1,400&display=swap">
   <link rel="stylesheet" href="css/styles.css">
+  <script src="js/script.js" defer></script>
 </head>
 
 <body>
@@ -35,60 +36,66 @@
       <section>
         <h2>Pre-Order and Inquiry Form</h2>
         <!-- Putting # as the action is a temporary method -->
-        <form action="#" method="post">
+        <form id="preorder-form" action="#" method="post" novalidate>
 
           <fieldset>
             <legend>Your Contact Information</legend>
             <p>
               <label for="name">Full name</label>
-              <input type="text" id="name" name="name" class="field" autocomplete="name" required>
+              <input type="text" id="name" name="name" class="field" autocomplete="name" required aria-describedby="name-error">
+              <span class="error" id="name-error"></span>
             </p>
             <p>
               <label for="email">Email address</label>
-              <input type="email" id="email" name="email" class="field" autocomplete="email" required>
+              <input type="email" id="email" name="email" class="field" autocomplete="email" required aria-describedby="email-error">
+              <span class="error" id="email-error"></span>
             </p>
             <p>
               <label for="phone">Phone number (optional)</label>
-              <input type="tel" id="phone" name="phone" class="field" autocomplete="tel"
-                    pattern="[0-9]{3}-[0-9]{3}-[0-9]{4}" aria-describedby="phone-hint">
+              <input type="tel" id="phone" name="phone" class="field" autocomplete="tel" pattern="[0-9]{3}-[0-9]{3}-[0-9]{4}" aria-describedby="phone-hint phone-error">
               <small id="phone-hint">Format: 555-555-0142</small>
+              <span class="error" id="phone-error"></span>
             </p>
           </fieldset>
 
-          <fieldset>
+          <fieldset id="request-type" aria-describedby="request-type-error">
             <legend>What can we help with?</legend>
             <p>
-              <input type="radio" id="type-preorder" name="request_type" class="radio-label" value="preorder" required>
-              <label for="type-preorder">Pre-order for pickup</label>
+              <input type="radio" id="type-preorder" name="request_type" value="preorder" required>
+              <label for="type-preorder" class="radio-label">Pre-order for pickup</label>
             </p>
             <p>
-              <input type="radio" id="type-event" name="request_type" class="radio-label" value="event">
-              <label for="type-event">Event or custom cake order</label>
+              <input type="radio" id="type-event" name="request_type" value="event">
+              <label for="type-event" class="radio-label">Event or custom cake order</label>
             </p>
             <p>
-              <input type="radio" id="type-question" name="request_type" class="radio-label" value="question">
-              <label for="type-question">General question</label>
+              <input type="radio" id="type-question" name="request_type" value="question">
+              <label for="type-question" class="radio-label">General question</label>
             </p>
+            <span class="error" id="request-type-error"></span>
           </fieldset>
 
           <fieldset>
             <legend>Order Details</legend>
             <p>
               <label for="pickup-date">Pickup date (pre-orders need 48 hours notice)</label>
-              <input type="date" id="pickup-date" name="pickup_date" min="2027-01-01">
+              <input type="date" id="pickup-date" name="pickup_date" class="field" min="2027-01-01" aria-describedby="pickup-date-error">
+              <span class="error" id="pickup-date-error"></span>
             </p>
             <p>
               <label for="item-details">Items and quantities, or your question</label>
-              <textarea id="item-details" name="item_details" class="field" rows="5" cols="40" minlength="10" required></textarea>
+              <textarea id="item-details" name="item_details" class="field" rows="5" cols="40" minlength="10" required aria-describedby="item-details-error"></textarea>
+              <span class="error" id="item-details-error"></span>
             </p>
             <p>
               <label for="allergy-notes">Allergy or dietary notes (optional)</label>
-              <textarea id="allergy-notes" name="allergy_notes" class="field"  rows="3" cols="40" aria-describedby="allergy-hint"></textarea>
+              <textarea id="allergy-notes" name="allergy_notes" class="field" rows="3" cols="40" aria-describedby="allergy-hint"></textarea>
               <small id="allergy-hint">Our kitchen handles wheat, dairy, eggs, tree nuts, and sesame.</small>
             </p>
           </fieldset>
 
           <p><button type="submit">Send My Request</button></p>
+          <p id="form-message" role="status"></p>
         </form>
       </section>
 

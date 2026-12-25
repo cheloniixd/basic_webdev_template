@@ -285,6 +285,15 @@ button:hover {
   padding: 0.25rem 0.75rem;
   font-size: 0.9rem;
 }
+.error {
+  display: block;
+  margin-top: 0.25rem;
+  color: var(--crust);
+  font-weight: 700;
+}
+.invalid {
+  border-color: var(--crust);
+}
 
 /* Hours table */
 
